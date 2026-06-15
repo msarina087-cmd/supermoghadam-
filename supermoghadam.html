@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سوپرمارکت مقدم - گنگچین ارومیه | هر چی بخوای داریم!</title>
+    <meta name="description" content="سوپرمارکت مقدم در روستای گنگچین ارومیه، خیابان سعدی. فروش مواد غذایی، لبنیات، میوه، شوینده و ارسال رایگان. مدیریت بنیامین عمر مقدم.">
+    <style>
+        /* ==== ریست و پایه ==== */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', Tahoma, sans-serif; 
+            line-height: 2; 
+            background: linear-gradient(135deg, #f0fdf4, #e8f5e9);
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* ==== انیمیشن‌های کلی ==== */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+            100% { transform: scale(1); }
+        }
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-80px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(80px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        @keyframes neonGlow {
+            0%, 100% { box-shadow: 0 0 10px #0a7e2f, 0 0 20px #0a7e2f; }
+            50% { box-shadow: 0 0 30px #4caf50, 0 0 50px #4caf50; }
+        }
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        /* ==== هدر متحرک ==== */
+        header {
+            background: linear-gradient(-45deg, #0a7e2f, #1b8a3d, #0d5e1e, #157a2b);
+            background-size: 400% 400%;
+            animation: gradientShift 8s ease infinite;
+            color: white;
+            text-align: center;
+            padding: 40px 10px;
+            position: relative;
+        }
+        .shop-icon {
+            font-size: 4rem;
+            animation: bounce 2s infinite;
+            display: inline-block;
+        }
+        header h1 {
+            font-size: 2.8rem;
+            margin: 15px 0;
+            animation: fadeInUp 1s ease;
+        }
+        header .slogan {
+            font-size: 1.4rem;
+            opacity: 0.9;
+            animation: slideInRight 1s ease 0.3s both;
+        }
+        header .location {
+            margin-top: 10px;
+            animation: slideInLeft 1s ease 0.6s both;
+        }
+
+        /* ==== کانتینر اصلی ==== */
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 25px;
+        }
+
+        /* ==== کارت‌های متحرک ==== */
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            animation: fadeInUp 0.8s ease both;
+            transition: all 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+			}
+        .card:nth-child(1) { animation-delay: 0.1s; }
+        .card:nth-child(2) { animation-delay: 0.2s; }
+        .card:nth-child(3) { animation-delay: 0.3s; }
+        .card:nth-child(4) { animation-delay: 0.4s; }
+        .card:nth-child(5) { animation-delay: 0.5s; }
+        .card:nth-child(6) { animation-delay: 0.6s; }
+
+        .card h2 {
+            border-right: 6px solid #0a7e2f;
+            padding-right: 15px;
+            color: #0a7e2f;
+            margin-bottom: 18px;
+            font-size: 1.5rem;
+        }
+
+        /* ==== لیست محصولات با انیمیشن ==== */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+        }
+        .product-item {
+            background: linear-gradient(135deg, #f1f8e9, #e8f5e9);
+            padding: 12px 15px;
+            border-radius: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: default;
+            animation: fadeInUp 0.6s ease both;
+        }
+        .product-item:hover {
+            background: linear-gradient(135deg, #c8e6c9, #a5d6a7);
+            transform: scale(1.07);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+
+        /* ==== بخش خدمات ویژه ==== */
+        .highlight {
+            background: linear-gradient(135deg, #fff9c4, #fff176);
+            border: 2px dashed #f9a825;
+            padding: 20px;
+            border-radius: 15px;
+            animation: neonGlow 3s infinite;
+        }
+        .highlight ul li {
+            margin: 10px 0;
+            font-weight: bold;
+            font-size: 1.05rem;
+            animation: slideInRight 0.5s ease both;
+        }
+        .highlight ul li:nth-child(1) { animation-delay: 0.1s; }
+        .highlight ul li:nth-child(2) { animation-delay: 0.2s; }
+        .highlight ul li:nth-child(3) { animation-delay: 0.3s; }
+        .highlight ul li:nth-child(4) { animation-delay: 0.4s; }
+
+        /* ==== دکمه تماس شناور ==== */
+        .call-float {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background: #0a7e2f;
+            color: white;
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 65px;
+            font-size: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            animation: pulse 2s infinite;
+            z-index: 999;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+        .call-float:hover {
+            background: #0b5e22;
+            animation: none;
+            transform: scale(1.1);
+        }
+
+        /* ==== بخش تماس ==== */
+        .contact-box {
+            background: #e8f5e9;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            font-size: 1.15rem;
+        }
+        .contact-box a {
+            color: #0a7e2f;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .contact-box a:hover {
+            color: #f57c00;
+        }
+        .phone-icon {
+            font-size: 2rem;
+            animation: bounce 1.5s infinite;
+            display: inline-block;
+        }
+
+        /* ==== نقشه ==== */
+        iframe {
+            width: 100%;
+            height: 300px;
+            border: none;
+            border-radius: 15px;
+            margin-top: 15px;
+        }
+
+        /* ==== فوتر ==== */
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #0a7e2f;
+            color: white;
+            font-size: 0.95rem;
+        }
+        footer span {
+            animation: pulse 1.5s infinite;
+            display: inline-block;
+        }
+
+        /* ==== ذرات پس‌زمینه ==== */
+		<p><span class="phone-icon">📱</span> موبایل: <a href="tel:+989145458808">۰۹۱۴-۵۴۵-۸۸۰۸</a></p>
+                <p><span class="phone-icon">☎️</span> تلفن ثابت: <a href="tel:+98443244551">۰۴۴-۳۲۴۴۵۵۱</a></p>
+                <p style="margin-top:15px;">📍 <strong>آدرس:</strong> استان آذربایجان غربی، شهر ارومیه، روستای گنگچین، خیابان سعدی، سوپرمارکت مقدم</p>
+            </div>
+        </div>
+
+        <!-- نقشه -->
+        <div class="card">
+            <h2>🗺️ موقعیت ما روی نقشه</h2>
+            <p>اسم <strong>«سوپرمارکت مقدم گنگچین»</strong> رو در گوگل مپ جستجو کنید یا از نقشه زیر استفاده کنید:</p>
+            <iframe 
+                src="https://www.google.com/maps?q=گنگچین+ارومیه&hl=fa&output=embed" 
+                allowfullscreen="" 
+                loading="lazy">
+            </iframe>
+        </div>
+
+    </div>
+
+    <!-- فوتر -->
+    <footer>
+        <p>© ۱۴۰۳ - سوپرمارکت مقدم | <span>💻</span> طراحی و اجرا: <strong>سارینا عمر مقدم</strong></p>
+        <p style="margin-top:5px;opacity:0.8;">با افتخار در خدمت مردم گنگچین ❤️</p>
+    </footer>
+
+</body>
+</html>
+		.particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        .particle {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: rgba(10,126,47,0.2);
+            border-radius: 50%;
+            animation: float 6s infinite;
+        }
+
+        /* ==== ریسپانسیو ==== */
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.8rem; }
+            .products-grid { grid-template-columns: repeat(2, 1fr); }
+            .call-float { width: 55px; height: 55px; line-height: 55px; font-size: 1.5rem; bottom: 20px; left: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ذرات پس‌زمینه -->
+    <div class="particles">
+        <div class="particle" style="top:10%;left:5%;animation-delay:0s;"></div>
+        <div class="particle" style="top:30%;left:90%;animation-delay:1s;"></div>
+        <div class="particle" style="top:70%;left:15%;animation-delay:2s;"></div>
+        <div class="particle" style="top:50%;left:80%;animation-delay:3s;"></div>
+        <div class="particle" style="top:85%;left:60%;animation-delay:4s;"></div>
+        <div class="particle" style="top:20%;left:40%;animation-delay:5s;"></div>
+    </div>
+
+    <!-- دکمه تماس شناور -->
+    <a href="tel:+989145458808" class="call-float" title="تماس بگیرید!">📞</a>
+
+    <!-- هدر -->
+    <header>
+        <div class="shop-icon">🛒</div>
+        <h1>سوپرمارکت مقدم</h1>
+        <p class="slogan">✨ «هر چی بخوای داریم، با یه دنیا صفا!» ✨</p>
+        <p class="location">📍 گنگچین، خیابان سعدی - ارومیه، آذربایجان غربی</p>
+    </header>
+
+    <div class="container">
+
+        <!-- درباره ما -->
+        <div class="card">
+            <h2>👨‍💼 درباره ما</h2>
+            <p>سوپرمارکت <strong>مقدم</strong> به مدیریت آقای <strong>بنیامین عمر مقدم</strong>، افتخار داره که سال‌هاست در روستای زیبای گنگچین، با صفا و صمیمیت، در خدمت مردم عزیز منطقه باشه. هدف ما ارائه بهترین محصولات با قیمت منصفانه و جلب رضایت شما هم‌محله‌های خوبه. 🤝</p>
+        </div>
+
+        <!-- محصولات -->
+        <div class="card">
+            <h2>🛍️ محصولات متنوع ما</h2>
+            <div class="products-grid">
+                <div class="product-item">🥛 لبنیات تازه</div>
+                <div class="product-item">🧈 کره محلی</div>
+                <div class="product-item">🍎 میوه و تره‌بار</div>
+                <div class="product-item">🧃 نوشیدنی و آبمیوه</div>
+                <div class="product-item">🍫 شکلات و تنقلات</div>
+                <div class="product-item">🧴 شوینده و بهداشتی</div>
+                <div class="product-item">🚬 سیگار و دخانیات</div>
+                <div class="product-item">🥫 کنسرو و مواد غذایی</div>
+            </div>
+        </div>
+
+        <!-- خدمات ویژه -->
+        <div class="card">
+            <h2>🌟 خدمات ویژه ما</h2>
+            <div class="highlight">
+                <ul style="list-style: none;">
+                    <li>🚚 <strong>ارسال رایگان</strong> در سطح روستای گنگچین</li>
+                    <li>🏷️ <strong>تخفیف ویژه</strong> برای مشتریان دائم و وفادار</li>
+                    <li>📞 <strong>سفارش تلفنی</strong> سریع و آسان</li>
+                    <li>💳 <strong>پذیرش کالابرگ الکترونیک</strong> (طرح کالابرگ دولت)</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ساعت کاری -->
+        <div class="card">
+            <h2>⏰ ساعت کاری</h2>
+            <p style="font-size:1.3rem;">🕗 <strong>همه روزه از ۸ صبح تا ۱۲ شب</strong></p>
+            <p style="color:#666;">جمعه‌ها و روزهای تعطیل هم در خدمت شما هستیم! 😊</p>
+        </div>
+
+        <!-- تماس با ما -->
+        <div class="card">
+            <h2>📞 تماس با ما</h2>
+            <div class="contact-box">
+				
+			
